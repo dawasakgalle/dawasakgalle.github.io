@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2215%22 fill=%22%23fbbf24%22/%3E%3Cpath d=%22M4 19h24v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z%22 fill=%22%230e7490%22/%3E%3C/svg%3E">
+<meta name="description" content="ගාල්ල සහ දෙනියාය අවට Day Out කරන්න සුපිරි තැන් සහ හෝටල් Day Out පැකේජ, Google Map පාරත් එක්කම.">
+<title>Dawasak Galle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#0d1517);--p:light-dark(#fff,#152125);--p2:light-dark(#f1ead9,#1f2f34);--ln:light-dark(#e8dfca,#2a3d43);--ink:light-dark(#102a30,#e7f1f2);--mu:light-dark(#5b6f72,#9db3b6);--sea:light-dark(#0e7490,#5cc6dd);--sun:#f97316;--wa:#25D366;--waon:#062814;--on:light-dark(#fff,#0d1517)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk","Noto Sans Sinhala","Noto Sans Tamil",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--p);padding:0 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+input,select,textarea{font-size:16px;width:100%;min-height:44px;background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:8px 12px}
+a{color:var(--sea)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lnk{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;color:#fff;overflow:hidden;background:linear-gradient(180deg,#0b3c55 0%,#0e5f79 38%,#2a8aa0 58%,#f6a55b 78%,#f7c37d 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:18px;padding-bottom:150px;display:flex;flex-direction:column;gap:12px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px}
+.brand svg{width:30px;height:30px}
+.lang{display:flex;gap:4px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;color:#e6f6f9}
+.lang button[aria-pressed=true]{background:#fff;color:#0b5f75}
+.hero h1{font-size:clamp(38px,7.4vw,64px);font-weight:800;letter-spacing:-.015em;max-width:12ch;margin-top:18px;text-shadow:0 4px 24px rgba(0,30,45,.35)}
+.hero p{margin:0;max-width:44ch;font-size:clamp(16px,2.2vw,19px);color:#e9f7fa}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:6px 6px 6px 16px;max-width:560px;box-shadow:0 12px 30px rgba(0,35,50,.3);margin-top:8px}
+.search svg{width:22px;height:22px;stroke:#0e7490;fill:none;stroke-width:2.2;flex:none}
+.search input{border:0;background:none;color:#102a30;min-height:48px;padding:0;font-weight:600}
+.search input:focus-visible{outline:none}
+.search:focus-within{outline:3px solid #f97316;outline-offset:2px}
+#status{font-size:13px;color:#e0f2f6}
+.scene{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:auto;z-index:1;pointer-events:none}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:#fff;margin-top:4px;text-shadow:0 1px 6px rgba(0,30,45,.6)}
+.stats b{font-size:22px;color:#fff;display:block;line-height:1.1}
+</style>
+<header class="hero">
+  <svg class="scene" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></radialGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7f97"/><stop offset="1" stop-color="#0b4f66"/></linearGradient></defs>
+    <circle cx="1060" cy="150" r="150" fill="#fbbf24" opacity=".18"/>
+    <circle cx="1060" cy="150" r="70" fill="url(#sunG)"/>
+    <path d="M0 165 H1440 V300 H0Z" fill="url(#seaG)"/>
+    <g stroke="#fde68a" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M990 182h140M1010 198h100M1030 214h60"/></g>
+    <g stroke="#8fd3e4" stroke-width="2" stroke-linecap="round" opacity=".45" fill="none"><path d="M80 200q30-8 60 0t60 0M300 228q30-8 60 0t60 0M620 205q30-8 60 0t60 0M1240 230q30-8 60 0t60 0"/></g>
+    <path d="M0 250 Q240 225 520 240 T1000 248 T1440 236 V300 H0Z" fill="#f3d6a0"/>
+    <path d="M0 250 Q240 225 520 240 T1000 248 T1440 236" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>
+    <g fill="#0a3b4c"><path d="M140 165 V118 H470 V165Z"/><path d="M130 118 l10-12 h330 l10 12z"/>
+    <rect x="300" y="52" width="26" height="66"/><path d="M292 52h42l-21-24z"/><rect x="306" y="62" width="14" height="10" fill="#fbbf24"/>
+    <rect x="170" y="100" width="12" height="18"/><rect x="200" y="100" width="12" height="18"/><rect x="230" y="100" width="12" height="18"/><rect x="380" y="100" width="12" height="18"/><rect x="410" y="100" width="12" height="18"/><rect x="440" y="100" width="12" height="18"/></g>
+    <g stroke="#0a3b4c" stroke-width="7" fill="none" stroke-linecap="round"><path d="M1290 262 Q1296 196 1330 150"/><path d="M1330 150 q-50-10 -78 18M1330 150 q52-16 74 12M1330 150 q-10-40 -46-48M1330 150 q26-40 58-34M1330 150 q4 -46 -10 -60"/></g>
+    <g stroke="#0a3b4c" stroke-width="6" fill="none" stroke-linecap="round"><path d="M1380 266 Q1384 222 1404 194"/><path d="M1404 194 q-34-6 -52 12M1404 194 q34-10 48 8M1404 194 q16-26 38-22"/></g>
+    <g fill="#0a3b4c"><circle cx="700" cy="230" r="9"/><path d="M692 241h16l3 24h-22z"/><circle cx="724" cy="234" r="7"/><path d="M718 243h12l2 22h-16z"/><circle cx="676" cy="232" r="8"/><path d="M669 242h14l2 23h-18z"/></g>
+    <g fill="#0a3b4c"><circle cx="880" cy="236" r="8"/><path d="M873 246h14l3 20h-20z"/><circle cx="900" cy="236" r="8"/><path d="M893 246h14l3 20h-20z"/><path d="M886 250h8" stroke="#0a3b4c" stroke-width="3"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="top"><span class="brand notr"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fbbf24"/><path d="M4 19h24v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z" fill="#0e7490"/><circle cx="16" cy="14" r="5" fill="#f97316"/></svg><span id="brand">දවසක් · ගාල්ල</span></span><div class="lang notr" role="group" aria-label="Language"><button data-lang="si" aria-pressed="true">සිංහල</button><button data-lang="en" aria-pressed="false">English</button><button data-lang="ta" aria-pressed="false">தமிழ்</button></div></div>
+    <h1>ගාල්ලේ දවසක් ගත කරන්න හොඳම තැන්</h1>
+    <p>පවුලත් එක්ක හෝ ආදරණීයයා එක්ක යන්න වෙරළ, වැසි වනාන්තර, කොටුව, විහාර සහ හෝටල්වල Day Out පැකේජ.</p>
+    <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="තැනක් සොයන්න (උදා: වෙරළ, Koggala)" aria-label="තැනක් සොයන්න"></label>
+    <div class="stats"><div><b>23</b>යන්න හොඳ තැන්</div><div><b>7</b>ප්‍රදේශ</div><div><b>3</b>භාෂා</div></div>
+    <div id="status"></div>
+  </div>
+</header>
+
+<style>
+main{padding:0 0 60px}
+.filters{position:sticky;top:0;z-index:5;display:grid;gap:8px;margin:0 -16px 16px;padding:12px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;border-radius:999px;font-weight:700;font-size:15px;min-height:42px}
+.chips button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:var(--on)}
+.chips .lbl{flex:none;align-self:center;font-size:13px;color:var(--mu);font-weight:700;padding-inline-end:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 12px}
+.bar h2{font-size:clamp(22px,3.6vw,30px);font-weight:800}
+.count{color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--ln),0 10px 26px -18px rgba(10,60,80,.45);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 2px 0 var(--ln),0 18px 34px -18px rgba(10,60,80,.55)}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.art{position:relative;height:132px;background:var(--g)}
+.art svg.pic{position:absolute;inset:0;width:100%;height:100%}
+.art .ic{position:absolute;left:14px;bottom:-22px;background:var(--p);box-shadow:0 6px 16px rgba(0,0,0,.15);width:52px;height:52px;border-radius:16px}
+.art .fav{display:none;position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;padding:0;border:0;background:rgba(255,255,255,.9);color:#e5484d;font-size:22px;line-height:1;display:grid;place-items:center}
+.art .fav[aria-pressed=true]{background:#e5484d;color:#fff}
+.art .fav{display:none!important}
+.art .topb{position:absolute;top:12px;right:12px;background:#fbbf24;color:#3b1d00;font-size:13px;font-weight:800;border-radius:999px;padding:4px 12px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.art .area{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;backdrop-filter:blur(4px)}
+.card .hd{display:block;padding-top:14px}
+
+.ic{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.ic svg{width:30px;height:30px;stroke:var(--c);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nm{font-weight:800;font-size:18px;line-height:1.25}
+.nm2{color:var(--mu);font-size:13px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--p2)}
+.tag.f{background:color-mix(in srgb,var(--sea) 16%,transparent);color:var(--sea)}
+.tag.s{background:color-mix(in srgb,#7c3aed 15%,transparent);color:light-dark(#6d28d9,#c4b5fd)}
+.tag.c{background:color-mix(in srgb,var(--sun) 18%,transparent);color:light-dark(#b4500c,#ffad70)}
+.desc{font-size:15px}
+.tip{font-size:14px;color:var(--mu);border-inline-start:3px solid var(--sun);padding-inline-start:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
+.acts a,.acts button{min-height:40px;font-size:15px}
+.dir{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--sea);border:1px solid var(--sea);color:var(--on);border-radius:12px;padding:0 14px;font-weight:800}
+.map{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border:1px solid var(--sea);color:var(--sea);border-radius:12px;padding:0 12px;font-weight:700}
+
+.empty{background:var(--p);border:1px dashed var(--ln);border-radius:14px;padding:22px;color:var(--mu);text-align:center}
+.pk{border-top:0}
+#featured{margin-top:6px}
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:26px;overflow:hidden;background:var(--p);border:2px solid #fbbf24;box-shadow:0 20px 40px -24px rgba(120,70,0,.55)}
+.feat .art{height:auto;min-height:260px}
+.feat .art .area{left:auto;right:16px;top:16px}
+.feat .art .topb{left:16px;right:auto;top:16px;font-size:15px;padding:6px 14px}
+.feat .fb{padding:22px;display:flex;flex-direction:column;gap:10px}
+.feat .eb{font-weight:800;color:light-dark(#b45309,#fbbf24);font-size:14px;letter-spacing:.02em}
+.feat h2{font-size:clamp(28px,4.6vw,42px);font-weight:800}
+.feat .nm2{font-size:15px}
+.jeep{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:62%;max-width:300px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}.feat .art{min-height:200px}}
+.pk img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px}
+.price{font-size:26px;font-weight:800;color:light-dark(#b4500c,#ffad70)}
+.price small{font-size:14px;color:var(--mu);font-weight:600}
+.wa{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--wa);color:var(--waon);border-radius:12px;padding:0 14px;min-height:40px;font-weight:800}
+.wa svg{width:18px;height:18px;fill:currentColor}
+.cta{background:#0b5f75;color:#fff;border-radius:20px;padding:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:18px}
+.cta b{font-size:20px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.badges span{background:#fbbf24;color:#3b1d00;font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px}
+.badges span+span{background:#25D366;color:#062814}
+.cta p{margin:4px 0 0;color:#d8eef2}
+.add{background:var(--sun);border-color:var(--sun);color:#fff;font-weight:800}
+.note{color:var(--mu);font-size:13px;margin-top:22px}
+main>.wrap{padding-top:22px}
+#places{grid-template-columns:1fr;gap:16px}
+#places .card{flex-direction:row}
+#places .card .art{flex:0 0 min(38%,360px);height:auto;min-height:220px}
+#places .card .body{padding:18px 20px 20px}
+#places .card .hd{padding-top:0}
+#places .card .nm{font-size:22px}
+#places .card .art .ic{left:auto;right:14px;bottom:14px}
+@media(max-width:700px){#places .card{flex-direction:column}#places .card .art{flex:none;min-height:150px}#places .card .art .ic{left:14px;right:auto;bottom:-22px}#places .card .hd{padding-top:14px}}
+</style>
+<main><div class="wrap">
+  <section class="filters" aria-label="Filters" style="display:none">
+    <div class="chips" id="fWho" style="display:none"></div>
+    <div class="chips" id="fType"></div>
+    <div class="chips" id="fArea"></div>
+  </section>
+
+  <section id="featured"></section>
+  <div class="bar"><h2>Day Out පැකේජ</h2><span id="pkTools"></span></div>
+  <div class="grid" id="packages"><div class="empty">දත්ත load වෙමින්...</div></div>
+  <div class="cta"><div><div class="badges"><span>100% නොමිලේ දැන්වීම්</span><span>0% app කොමිස්</span></div><b>ඔබේ හෝටලයේ Day Out පැකේජය නොමිලේ දාන්න</b><p>ගාල්ල ප්‍රදේශයේ හෝටල්, villa සහ උද්‍යාන සඳහා. අපිට කතා කරන්න: <span class="notr" style="font-weight:800;color:#fff">076 26 79 083</span></p></div><a class="wa" href="https://wa.me/94762679083?text=Day%20Out%20package%20listing%20-%20Dawasak%20Galle" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a></div>
+
+  <div class="bar"><h2>යන්න හොඳ තැන්</h2><span class="count" id="count"></span></div>
+  <div class="grid" id="places"></div>
+  <p class="note">ප්‍රවේශ ගාස්තු, විවෘත වේලාවන් සහ මුහුදේ තත්ත්වය වෙනස් වෙන්න පුළුවන්. යන්න කලින් පරීක්ෂා කරන්න. මුහුදු නාන විට ආරක්ෂිත ස්ථානවල පමණක් නාන්න.</p>
+</div></main>
+
+<style>
+#modal{position:fixed;inset:0;background:rgba(3,20,26,.6);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;overflow-y:auto;z-index:20}
+#modal.open{display:flex}
+.box{background:var(--p);border:1px solid var(--ln);border-radius:16px;width:min(100%,520px);padding:20px}
+.box h3{font-size:22px;margin-bottom:14px}
+.box label{display:block;margin:10px 0 4px;color:var(--mu);font-size:14px}
+.box .btns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.err{color:light-dark(#b4500c,#ffad70);font-size:14px;min-height:20px;margin-top:8px}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
+
+<script>
+{
+let lang='si';try{lang=localStorage.getItem('sihiya-lang')||'si'}catch(e){}
+if(!['si','en','ta'].includes(lang))lang='si';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const BRAND={si:'දවසක් · ගාල්ල',en:'Dawasak · Galle',ta:'தவசக் · காலி'};
+const ICONS={beach:'<path d="M3 18c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M12 15V6"/><path d="M12 6c-4 0-7 2-8 5h16c-1-3-4-5-8-5z"/>',nature:'<path d="M12 22V12"/><path d="M12 3l-6 9h12z"/><path d="M12 8l-7 9h14z"/>',heritage:'<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M4 21h16"/>',temple:'<path d="M12 2v3M8 9a4 4 0 0 1 8 0z"/><path d="M6 9h12l-1 5H7zM5 14h14v7H5z"/>',animals:'<path d="M4 15c0-4 4-7 8-7s8 3 8 7c0 2-2 4-8 4s-8-2-8-4z"/><path d="M8 8l-2-3M16 8l2-3M3 15H1M23 15h-2"/>'};
+const ICOL={beach:'#0e7490',nature:'#16a34a',heritage:'#b45309',temple:'#7c3aed',animals:'#ea580c'};
+const icon=k=>`<span class="ic" style="--c:${ICOL[k]}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg></span>`;
+const ART={
+ beach:{g:'linear-gradient(180deg,#7dd3fc 0%,#38bdf8 45%,#0e7490 60%,#f3d6a0 60%)',s:'<circle cx="55%" cy="26%" r="16" fill="#fde68a"/><path d="M0 79 q40-10 80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><g stroke="#134e4a" stroke-width="4" fill="none" stroke-linecap="round"><path d="M70 125 q2-34 18-52"/><path d="M88 73 q-24-4 -36 10M88 73 q24-8 34 6M88 73 q-4-18 -22-22M88 73 q12-18 28-16"/></g>'},
+ nature:{g:'linear-gradient(180deg,#bbf7d0 0%,#86efac 40%,#16a34a 100%)',s:'<g fill="#166534"><path d="M30 132 l26-70 26 70z"/><path d="M90 132 l32-90 32 90z" fill="#14532d"/><path d="M160 132 l24-60 24 60z"/><path d="M220 132 l30-80 30 80z" fill="#14532d"/></g><path d="M0 120 q60-14 120 0 t120 0 t120 0" fill="#38bdf8" opacity=".55"/>'},
+ heritage:{g:'linear-gradient(180deg,#fde68a 0%,#fbbf24 55%,#b45309 100%)',s:'<g fill="#7c2d12"><path d="M20 132 V82 H260 V132Z"/><path d="M14 82 l8-10 h236 l8 10z"/><rect x="150" y="26" width="22" height="56"/><path d="M144 26h34l-17-20z"/><rect x="40" y="66" width="12" height="16"/><rect x="70" y="66" width="12" height="16"/><rect x="200" y="66" width="12" height="16"/><rect x="230" y="66" width="12" height="16"/></g>'},
+ temple:{g:'linear-gradient(180deg,#ede9fe 0%,#c4b5fd 55%,#7c3aed 100%)',s:'<g fill="#fff"><path d="M110 132 h100 v-14 h-100z"/><path d="M118 118 a42 42 0 0 1 84 0z"/><rect x="154" y="44" width="12" height="32"/><path d="M150 44 h20 l-10-26z"/></g><g fill="#5b21b6" opacity=".35"><circle cx="40" cy="40" r="20"/><circle cx="270" cy="30" r="14"/></g>'},
+ animals:{g:'linear-gradient(180deg,#a5f3fc 0%,#22d3ee 50%,#f3d6a0 50%)',s:'<g transform="translate(120 72)"><ellipse cx="40" cy="30" rx="40" ry="26" fill="#15803d"/><path d="M14 22 h52 M10 34 h60 M40 6 v48" stroke="#166534" stroke-width="3"/><circle cx="90" cy="28" r="12" fill="#22c55e"/><ellipse cx="6" cy="10" rx="12" ry="6" fill="#22c55e"/><ellipse cx="74" cy="10" rx="12" ry="6" fill="#22c55e"/><ellipse cx="6" cy="52" rx="12" ry="6" fill="#22c55e"/><ellipse cx="74" cy="52" rx="12" ry="6" fill="#22c55e"/></g>'}
+};
+const TYPES={beach:'වෙරළ',nature:'ස්වභාවධර්මය',heritage:'ඉතිහාසය',temple:'විහාර',animals:'සතුන්'};
+const AREAS={galle:'ගාල්ල නගරය',unawatuna:'උණවටුන · රූමස්සල',hikkaduwa:'හික්කඩුව',koggala:'කොග්ගල · හබරාදූව',kosgoda:'කොස්ගොඩ',inland:'වැසි වනාන්තර',deniyaya:'දෙනියාය · සිංහරාජ'};
+/* Public places in the Galle area. Descriptions are general; no prices or opening hours. */
+const PLACES=[
+ {id:'fort',q:'Galle Fort',t:'heritage',a:'galle',w:['f','c','s'],en:'Galle Fort',si:'ගාලු කොටුව',dsi:'පරණ බලකොටු පවුර දිගේ ඇවිදලා, ප්‍රදීපාගාරය, කෞතුකාගාර සහ පැරණි වීදි බලන්න පුළුවන්.',den:'Walk the old ramparts, see the lighthouse, museums and colonial streets.',tsi:'හවස ඉර බහින වෙලාවට පවුර උඩ ඉඳගන්න.',ten:'Sit on the ramparts at sunset.'},
+ {id:'unawatuna',q:'Unawatuna Beach',t:'beach',a:'unawatuna',w:['f','c','s'],en:'Unawatuna Beach',si:'උණවටුන වෙරළ',dsi:'ගල් පරවලින් ආරක්ෂා වූ බොක්කක තියෙන ජනප්‍රිය වෙරළක්. වෙරළ අයිනේ කෑම තැන් ගොඩක් තියෙනවා.',den:'A popular beach in a sheltered bay, with many places to eat along the sand.',tsi:'මුහුදු නාන්න කලින් එදා මුහුදේ තත්ත්වය බලන්න.',ten:'Check sea conditions before swimming.'},
+ {id:'jungle',q:'Jungle Beach Unawatuna',t:'beach',a:'unawatuna',w:['f','c','s'],en:'Jungle Beach (Rumassala)',si:'ජංගල් බීච් (රූමස්සල)',dsi:'රූමස්සල කඳු පාමුල, කැලෑවෙන් වට වූ කුඩා නිස්කලංක වෙරළක්. කෙටි අඩිපාරකින් යන්න වෙනවා.',den:'A small, quiet cove below Rumassala hill, surrounded by jungle and reached on a short path.',tsi:'වතුර, කෑම අරන් යන්න. අඩිපාරේ ඇවිදින්න හොඳ සපත්තු දාගන්න.',ten:'Bring water and snacks, and shoes for the path.'},
+ {id:'pagoda',q:'Japanese Peace Pagoda Rumassala',t:'temple',a:'unawatuna',w:['f','c','s'],en:'Japanese Peace Pagoda',si:'ජපන් සාම චෛත්‍යය (රූමස්සල)',dsi:'රූමස්සල කන්ද උඩ තියෙන සුදු චෛත්‍යයක්. ගාලු බොක්කේ සුන්දර දසුනක් පේනවා.',den:'A white peace pagoda on Rumassala hill with wide views over Galle Bay.',tsi:'ජංගල් බීච් එකට යනකොට මෙතනටත් ගොඩවෙන්න.',ten:'Combine it with Jungle Beach.'},
+ {id:'yatagala',q:'Yatagala Raja Maha Viharaya Unawatuna',t:'temple',a:'unawatuna',w:['f','s'],en:'Yatagala Raja Maha Viharaya',si:'යටගල රජ මහා විහාරය',dsi:'ලොකු ගල් පරවල් අතර තියෙන පැරණි විහාරයක්. පඩිපෙළ නැගලා ගියාම හොඳ දසුනක් තියෙනවා.',den:'An old temple set among large rocks above Unawatuna, with steps up to a good view.',tsi:'විහාරයට සුදුසු ඇඳුම් අඳින්න.',ten:'Dress modestly for the temple.'},
+ {id:'dalawella',q:'Dalawella Beach',t:'beach',a:'unawatuna',w:['c','s'],en:'Dalawella Beach',si:'දලාවැල්ල වෙරළ',dsi:'පොල් ගස් සහ ගල් පර තියෙන ලස්සන වෙරළක්. ඡායාරූප ගන්න couples අතර ජනප්‍රියයි.',den:'A pretty beach with palm trees and rocks, popular with couples for photos.',tsi:'හවස් වරුව ඡායාරූපවලට හොඳම වෙලාව.',ten:'Late afternoon is best for photos.'},
+ {id:'mihiripenna',q:'Mihiripenna Beach',t:'beach',a:'unawatuna',w:['c','s'],en:'Mihiripenna Beach',si:'මිහිරිපැන්න වෙරළ',dsi:'සෙනඟ අඩු, නිදහසේ ඉන්න පුළුවන් සාමකාමී වෙරළක්.',den:'A quiet, less crowded beach for a relaxed day.',tsi:'නිස්කලංක දවසකට හොඳයි.',ten:'Good for a calm day.'},
+ {id:'koggalalake',q:'Koggala Lake',t:'nature',a:'koggala',w:['f','c','s'],en:'Koggala Lake boat ride',si:'කොග්ගල වැව බෝට්ටු සවාරිය',dsi:'කඩොලාන අතරින් බෝට්ටුවෙන් ගිහින් වැවේ කුඩා දූපත් බලන්න පුළුවන්. කුරුල්ලන් සහ වඳුරන් දකින්න ලැබෙනවා.',den:'Take a boat through mangroves to the small islands of the lake, with birds and monkeys along the way.',tsi:'ළමයින්ට life jacket තියෙනවද කියලා බලන්න.',ten:'Make sure there are life jackets for children.'},
+ {id:'wickrama',q:'Martin Wickramasinghe Folk Museum Koggala',t:'heritage',a:'koggala',w:['f','s'],en:'Martin Wickramasinghe Folk Museum',si:'මාර්ටින් වික්‍රමසිංහ ජන කෞතුකාගාරය',dsi:'මාර්ටින් වික්‍රමසිංහයන්ගේ උපන් ගෙදර සහ පරණ ගැමි ජීවිතය පෙන්වන ජන කෞතුකාගාරය.',den:'The birthplace of writer Martin Wickramasinghe and a folk museum of old village life.',tsi:'ළමයින්ට ඉගෙනගන්න හොඳ තැනක්.',ten:'A good learning visit for children.'},
+ {id:'stilt',q:'Stilt Fishermen Koggala',t:'heritage',a:'koggala',w:['f','c','s'],en:'Stilt fishermen (Koggala / Ahangama)',si:'ඉපිලි මසුන් අල්ලන්නන් (කොග්ගල / අහංගම)',dsi:'මුහුදේ කණු උඩ ඉඳගෙන මාළු අල්ලන සාම්ප්‍රදායික ක්‍රමය දකින්න පුළුවන් වෙරළ තීරය.',den:'The coast where you can see the traditional stilt fishing on poles in the sea.',tsi:'ඡායාරූප ගන්න කලින් අවසර අහන්න.',ten:'Ask before taking close photos.'},
+ {id:'habaraduwa',q:'Habaraduwa Turtle Hatchery',t:'animals',a:'koggala',w:['f'],en:'Habaraduwa turtle hatchery',si:'හබරාදූව කැස්බෑ තවාන',dsi:'කැස්බෑ පැටවුන් සහ කැස්බෑ ආරක්ෂා කරන හැටි ළමයින්ට බලන්න පුළුවන් තැනක්.',den:'A hatchery where children can see baby turtles and learn about protecting them.',tsi:'කැස්බෑවන්ට අත තියන්න එපා.',ten:'Do not handle the turtles.'},
+ {id:'hikkaduwa',q:'Hikkaduwa Beach',t:'beach',a:'hikkaduwa',w:['f','c','s'],en:'Hikkaduwa Beach and coral reef',si:'හික්කඩුව වෙරළ සහ කොරල් පර',dsi:'කොරල් පර, වීදුරු පතුලේ බෝට්ටු, සහ වෙරළට ඇවිත් කෑම කන මුහුදු කැස්බෑවන් ගැන ප්‍රසිද්ධයි.',den:'Known for its coral reef, glass-bottom boats and sea turtles that come to the shallows.',tsi:'කොරල්වලට පාගන්න හෝ කඩන්න එපා.',ten:'Never stand on or break the coral.'},
+ {id:'seenigama',q:'Seenigama Muhudu Viharaya',t:'temple',a:'hikkaduwa',w:['f','s'],en:'Seenigama Muhudu Viharaya',si:'සීනිගම මුහුදු විහාරය',dsi:'මුහුද මැද කුඩා දූපතක තියෙන විහාරයක්. හික්කඩුවට ළඟයි.',den:'A temple on a small island just offshore near Hikkaduwa.',tsi:'මුහුද සන්සුන් දවසක යන්න.',ten:'Go on a calm-sea day.'},
+ {id:'kosgoda',q:'Kosgoda Turtle Hatchery',t:'animals',a:'kosgoda',w:['f','s'],en:'Kosgoda turtle hatchery',si:'කොස්ගොඩ කැස්බෑ තවාන',dsi:'කැස්බෑ සංරක්ෂණය ගැන දැනගන්න පුළුවන් ප්‍රසිද්ධ කැස්බෑ තවාන් තියෙන ප්‍රදේශය.',den:'An area known for turtle hatcheries where you can learn about turtle conservation.',tsi:'ගාල්ලේ සිට කොළඹ පැත්තට යනකොට ගොඩවෙන්න පුළුවන්.',ten:'An easy stop on the way towards Colombo.'},
+ {id:'hiyare',q:'Hiyare Reservoir',t:'nature',a:'inland',w:['f','c','s'],en:'Hiyare Reservoir Rainforest',si:'හියාරේ ජලාශය සහ වැසි වනාන්තරය',dsi:'ගාල්ලේ සිට ආසන්න වශයෙන් කි.මී. 16ක් දුරින් තියෙන, ජලාශයක් වටේ පිහිටි වැසි වනාන්තරයක්. ප්‍රවේශ පත්‍රයක් ගන්න වෙනවා.',den:'A rainforest around a reservoir, about 16 km from Galle. There is an entry ticket.',tsi:'කූඩැල්ලන් ඉන්න පුළුවන්. දිග කලිසම් සහ සපත්තු දාගන්න.',ten:'There may be leeches; wear long trousers and shoes.'},
+ {id:'kottawa',q:'Kottawa Rainforest and Arboretum',t:'nature',a:'inland',w:['f','s'],en:'Kottawa Rainforest and Arboretum',si:'කොට්ටාව වැසි වනාන්තරය',dsi:'ළමයින් එක්ක පවුලටම පහසුවෙන් ඇවිදින්න පුළුවන් කුඩා වැසි වනාන්තර අඩිපාරක්.',den:'An easy rainforest walk that suits families with children.',tsi:'උදේ වරුවේ යන්න හොඳයි.',ten:'Mornings are best.'},
+ {id:'patna',q:'Patna Sliding Rock Deniyaya',top:1,t:'nature',a:'deniyaya',w:['f','c','s'],en:'Patna Deniyaya Safari',si:'පට්නා දෙනියාය සෆාරි',dsi:'එනසල්වත්ත වතුයායේ පට්නා කොට්ඨාසයේ, ගිං ගඟ සිනිඳු ගල් මතින් ලිස්සලා යන ස්වාභාවික ලිස්සන ගලක්. තේ වතු සහ සිංහරාජ වනාන්තරයේ ලස්සන දසුන්. අවසාන කි.මී. 2ක පාර රළු නිසා 4WD සෆාරි වාහනයකින් යන එකත් විනෝදයක්.',den:'A natural rock slide where the Gin River flows over smooth rock in the Patna division of Enasalwatte Estate, with tea and Sinharaja views. The last 2 km of road is rough, so the 4WD safari ride is part of the fun.',tsi:'උදේම යන්න, දවල්ට සෙනඟ වැඩියි. වතුර වැඩි දවස්වල ලිස්සන්න එපා. ළමයි හැමවිටම ළඟින් බලාගන්න.',ten:'Go early; it gets crowded by noon. Do not slide when the water is high, and keep children close.'},
+ {id:'sathmala',q:'Sath Mala Ella Deniyaya',top:1,t:'nature',a:'deniyaya',w:['f','c','s'],en:'Sath Mala Ella',si:'සත්මල ඇල්ල',dsi:'දෙනියාය නගරයට ඉතා ළඟින් තියෙන ලස්සන දිය ඇල්ලක්. පට්නා ගමනත් එක්කම බලන්න පුළුවන්.',den:'A pretty waterfall very close to Deniyaya town, easy to add to the Patna trip.',tsi:'ගල් ලිස්සන නිසා හොඳ සපත්තු දාගන්න.',ten:'Rocks are slippery; wear good footwear.'},
+ {id:'pitadeniya',q:'Sinharaja Pitadeniya Entrance',top:1,t:'nature',a:'deniyaya',w:['f','c','s'],en:'Sinharaja – Pitadeniya entrance',si:'සිංහරාජ – පිටදෙණිය පිවිසුම',dsi:'දෙනියාවේ සිට කි.මී. 15ක් පමණ. කැකුණ ඇල්ල, පතන් ඔය ඇල්ල සහ සංරක්ෂණ මධ්‍යස්ථානයේ එල්ලෙන පාලම බලන්න පුළුවන්.',den:'About 15 km from Deniyaya. See Kekuna Ella and Pathan Oya waterfalls and the hanging bridge at the conservation centre.',tsi:'මඟපෙන්වන්නෙක් (guide) අරන් යන්න. කූඩැල්ලන්ට leech socks දාගන්න.',ten:'Take a local guide and wear leech socks.'},
+ {id:'kurulugala',q:'Sinharaja Kurulugala Entrance',t:'nature',a:'deniyaya',w:['f','c','s'],en:'Sinharaja – Kurulugala entrance',si:'සිංහරාජ – කුරුළුගල පිවිසුම',dsi:'දෙනියාවේ සිට කි.මී. 13ක් පමණ. කුරුල්ලන් සහ සමනළයන් බලන්න හොඳම තැනක්. දිය ඇලි සහ කුරුළුගල කඳු මුදුනේ දසුන.',den:'About 13 km from Deniyaya. Great for birds and butterflies, with waterfalls and views from Kurulugala peak.',tsi:'කුරුල්ලන් බලන්න උදේම යන්න.',ten:'Go early in the morning for birds.'},
+ {id:'lankagama',q:'Sinharaja Lankagama Entrance',t:'nature',a:'deniyaya',w:['f','c','s'],en:'Sinharaja – Lankagama entrance',si:'සිංහරාජ – ලංකාගම පිවිසුම',dsi:'දෙනියාවේ සිට කි.මී. 18ක් පමණ. ටික වෙලාවකින් දිය ඇලි කිහිපයක්ම බලන්න පුළුවන් නිසා දේශීය සංචාරකයන් අතර ජනප්‍රියයි.',den:'About 18 km from Deniyaya. Popular with local visitors because you can see several waterfalls in a short time.',tsi:'දිය ඇලිවල නාන්න කලින් වතුරේ වේගය බලන්න. වැසි දවස්වල පරිස්සම් වෙන්න.',ten:'Check the current before bathing in waterfalls; take care on rainy days.'},
+ {id:'deniyatea',q:'Deniyaya',t:'nature',a:'deniyaya',w:['f','c','s'],en:'Tea estates around Deniyaya',si:'දෙනියාය තේ වතු',dsi:'කඳු බෑවුම් පුරා තේ වතු, ගම්බද පාරවල් සහ සිසිල් කාලගුණය. සිංහරාජ සංචාරය එක්කම බලන්න පුළුවන්.',den:'Hillside tea gardens, village roads and cooler weather, easy to add to a Sinharaja trip.',tsi:'තේ වතුවලට ඇතුළු වෙන්න කලින් අවසර ගන්න.',ten:'Ask permission before entering a tea estate.'},
+ {id:'kanneliya',q:'Kanneliya Forest Reserve',t:'nature',a:'inland',w:['f','c','s'],en:'Kanneliya Forest Reserve',si:'කන්නෙලිය රක්ෂිතය',dsi:'ලංකාවේ විශාලතම පහතරට වැසි වනාන්තරවලින් එකක්. ඇළ දොළ සහ දිය ඇලි තියෙනවා. ගාල්ලේ සිට පැය භාගයකට වඩා යනවා.',den:'One of the largest lowland rainforests in Sri Lanka, with streams and waterfalls, a longer drive inland from Galle.',tsi:'මුළු දවසම වෙන් කරලා යන්න. කූඩැල්ලන්ට සූදානම් වෙන්න.',ten:'Plan a full day and be ready for leeches.'}
+];
+const WAICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>';
+
+/* ---------- translations ---------- */
+const D=[
+['යන පාර','Directions','வழி'],
+['★ හොඳම තැන','★ TOP PICK','★ சிறந்த தேர்வு'],
+['★ හොඳම තැනක්','★ Top place','★ சிறந்த இடம்'],
+['දෙනියාය · සිංහරාජ','Deniyaya · Sinharaja','தெனியாய · சிங்கராஜ'],
+['තනියම (එක් අයෙකු සඳහා)','Solo (for one person)','தனியாக (ஒருவருக்கு)'],
+['තනියම','Solo','தனியாக'],
+['සියලු දෙනාටම','Everyone','அனைவருக்கும்'],
+['100% නොමිලේ දැන්වීම්','100% free listing','100% இலவச விளம்பரம்'],
+['0% app කොමිස්','0% app commission','0% app கமிஷன்'],
+['ඔබේ හෝටලයේ Day Out පැකේජය නොමිලේ දාන්න','List your hotel\'s day-out package for free','உங்கள் ஹோட்டலின் Day Out பொதியை இலவசமாகப் பதிவிடுங்கள்'],
+['ගාල්ල ප්‍රදේශයේ හෝටල්, villa සහ උද්‍යාන සඳහා. අපිට කතා කරන්න:','For hotels, villas and parks in the Galle area. Talk to us:','காலி பகுதியிலுள்ள ஹோட்டல்கள், வில்லாக்கள் மற்றும் பூங்காக்களுக்கு. எங்களுடன் பேசுங்கள்:'],
+['තැනක් සොයන්න (උදා: වෙරළ, Koggala)','Search a place (e.g. beach, Koggala)','இடத்தைத் தேடுங்கள் (எ.கா: கடற்கரை, Koggala)'],
+['තැනක් සොයන්න','Search a place','இடத்தைத் தேடு'],
+['ප්‍රදේශ','areas','பகுதிகள்'],
+['භාෂා','languages','மொழிகள்'],
+['ගාල්ලේ දවසක් ගත කරන්න හොඳම තැන්','The best places to spend a day in Galle','காலியில் ஒரு நாளைக் கழிக்கச் சிறந்த இடங்கள்'],
+['පවුලත් එක්ක හෝ ආදරණීයයා එක්ක යන්න වෙරළ, වැසි වනාන්තර, කොටුව, විහාර සහ හෝටල්වල Day Out පැකේජ.','Beaches, rainforests, the fort, temples and hotel day-out packages to enjoy with your family or your partner.','குடும்பத்துடனோ அன்புக்குரியவருடனோ செல்ல கடற்கரைகள், மழைக்காடுகள், கோட்டை, விகாரைகள் மற்றும் ஹோட்டல் Day Out பொதிகள்.'],
+['ඔබේ හෝටලයේ Day Out පැකේජය මෙහි දාන්න','List your hotel\'s day-out package here','உங்கள் ஹோட்டலின் Day Out பொதியை இங்கே பதிவிடுங்கள்'],
+['ගාල්ල ප්‍රදේශයේ හෝටල්, villa සහ උද්‍යාන සඳහා. අමතන්න: 076 26 79 083','For hotels, villas and parks in the Galle area. Call: 076 26 79 083','காலி பகுதியிலுள்ள ஹோட்டல்கள், வில்லாக்கள் மற்றும் பூங்காக்களுக்கு. அழைக்கவும்: 076 26 79 083'],
+['ප්‍රවේශ ගාස්තු, විවෘත වේලාවන් සහ මුහුදේ තත්ත්වය වෙනස් වෙන්න පුළුවන්. යන්න කලින් පරීක්ෂා කරන්න. මුහුදු නාන විට ආරක්ෂිත ස්ථානවල පමණක් නාන්න.','Entry fees, opening hours and sea conditions can change, so check before you go. Only swim at safe spots.','நுழைவுக் கட்டணம், திறக்கும் நேரம் மற்றும் கடல் நிலை மாறலாம். செல்லும் முன் சரிபார்க்கவும். பாதுகாப்பான இடங்களில் மட்டும் நீந்தவும்.'],
+['යන්න හොඳ තැන්','Places to go','செல்லச் சிறந்த இடங்கள்'],
+['Day Out පැකේජ','Day-out packages','Day Out பொதிகள்'],
+['තවම පැකේජ නැහැ. ඉක්මනින් එනවා!','No packages yet. Coming soon!','இன்னும் பொதிகள் இல்லை. விரைவில் வரும்!'],
+['පැකේජ බලන්න Claude ගිණුමකින් sign in වෙන්න.','Sign in with a Claude account to see packages.','பொதிகளைப் பார்க்க Claude கணக்கில் sign in செய்யவும்.'],
+['දත්ත load වෙමින්...','Loading data...','தரவு ஏற்றப்படுகிறது...'],
+['දත්ත load කිරීමේ දෝෂයක්.','Error loading data.','தரவை ஏற்றுவதில் பிழை.'],
+['සඳහා:','For:','யாருக்கு:'],
+['වර්ගය:','Type:','வகை:'],
+['ප්‍රදේශය:','Area:','பகுதி:'],
+['සියල්ල','All','அனைத்தும்'],
+['පවුලට','Family','குடும்பம்'],
+['යුවළට','Couples','தம்பதிகள்'],
+['මම කැමතියි','Saved','சேமித்தவை'],
+['සිතියම','Map','வரைபடம்'],
+['ස්ථාන','places','இடங்கள்'],
+['මේ filter වලට ගැළපෙන තැන් නැහැ.','No places match these filters.','இந்த வடிகட்டிகளுக்கு இடங்கள் இல்லை.'],
+['වෙරළ','Beach','கடற்கரை'],
+['ස්වභාවධර්මය','Nature','இயற்கை'],
+['ඉතිහාසය','Heritage','பாரம்பரியம்'],
+['විහාර','Temples','விகாரைகள்'],
+['සතුන්','Animals','விலங்குகள்'],
+['ගාල්ල නගරය','Galle town','காலி நகரம்'],
+['උණවටුන · රූමස්සල','Unawatuna · Rumassala','உனவட்டுன · ரூமஸ்ஸல'],
+['හික්කඩුව','Hikkaduwa','ஹிக்கடுவ'],
+['කොග්ගල · හබරාදූව','Koggala · Habaraduwa','கொக்கல · ஹபராதுவ'],
+['කොස්ගොඩ','Kosgoda','கொஸ்கொட'],
+['වැසි වනාන්තර','Rainforests','மழைக்காடுகள்'],
+['+ පැකේජයක්','+ Package','+ பொதி'],
+['Day Out පැකේජය','Day-out package','Day Out பொதி'],
+['හෝටලයේ / ස්ථානයේ නම','Hotel / venue name','ஹோட்டல் / இடத்தின் பெயர்'],
+['ප්‍රදේශය','Area','பகுதி'],
+['මිල (Rs.)','Price (Rs.)','விலை (Rs.)'],
+['මිල කාටද','Price is for','விலை யாருக்கு'],
+['එක් අයෙකුට','per person','ஒருவருக்கு'],
+['යුවළකට','per couple','தம்பதிக்கு'],
+['පවුලකට','per family','குடும்பத்துக்கு'],
+['කාටද හොඳ','Best for','யாருக்கு ஏற்றது'],
+['දෙකටම','Both','இருவருக்கும்'],
+['ඇතුළත් දේ (උදා: pool, දිවා ආහාරය, තේ)','What is included (e.g. pool, lunch, tea)','உள்ளடக்கம் (எ.கா: pool, மதிய உணவு, தேநீர்)'],
+['WhatsApp / දුරකථන අංකය','WhatsApp / phone number','WhatsApp / தொலைபேசி எண்'],
+['ඡායාරූපය','Photo','புகைப்படம்'],
+['අවලංගු','Cancel','ரத்து'],
+['සුරකින්න','Save','சேமி'],
+['අවශ්‍යයි','is required','அவசியம்'],
+['සංස්කරණය','Edit','திருத்து'],
+['මකන්න','Delete','நீக்கு'],
+['මකන්නද?','Delete?','நீக்கவா?'],
+['ඔව්, මකන්න','Yes, delete','ஆம், நீக்கு'],
+['නැහැ','No','இல்லை'],
+['Upload වෙමින්...','Uploading...','பதிவேற்றுகிறது...'],
+['Upload අසාර්ථකයි:','Upload failed:','பதிவேற்றம் தோல்வி:'],
+['සුරැකීම අසාර්ථකයි.','Save failed.','சேமிப்பு தோல்வி.'],
+['පැකේජය ගැන අහන්න','Ask about this package','இந்தப் பொதி பற்றிக் கேளுங்கள்'],
+['අයිතිකරු මාදිලිය · ඔබට පැකේජ එකතු කරන්න පුළුවන්','Owner mode · you can add packages','உரிமையாளர் முறை · நீங்கள் பொதிகளைச் சேர்க்கலாம்']
+];
+const RX=[];
+const ZW=/\u200D/g;
+const ENT=D.map(([s,e,t])=>[s.replace(ZW,''),e,t]).sort((a,b)=>b[0].length-a[0].length);
+const EXM=new Map(ENT.map(x=>[x[0],x]));
+const SUB=ENT.filter(x=>x[0].length>=5);
+function tr(str){
+  if(lang==='si'||!str||!/[\u0D80-\u0DFF]/.test(str))return str;
+  const i=lang==='en'?1:2;let s=str.replace(ZW,'');
+  const tt=s.trim(),ex=EXM.get(tt);if(ex)return s.replace(tt,ex[i]);
+  for(const r of RX)s=s.replace(r[0],r[i]);
+  for(const x of SUB)if(s.includes(x[0]))s=s.split(x[0]).join(x[i]);
+  return s;
+}
+const SKIP=/^(SCRIPT|STYLE|TEXTAREA)$/,ORIG=new WeakMap(),ORA=new WeakMap();
+function trText(n){if(n.parentElement?.closest('.notr,.ud,textarea,script,style'))return;const cur=n.nodeValue;let o=ORIG.get(n);if(o===undefined||(cur!==o.s&&cur!==o.t)){o={s:cur};ORIG.set(n,o)}const v=tr(o.s);o.t=v;if(cur!==v)n.nodeValue=v}
+function trAttrs(el){let m=ORA.get(el);for(const a of ['placeholder','aria-label','alt','title']){if(!el.hasAttribute(a))continue;const cur=el.getAttribute(a);m??={};let o=m[a];if(!o||(cur!==o.s&&cur!==o.t)){o={s:cur};m[a]=o}const v=tr(o.s);o.t=v;if(cur!==v)el.setAttribute(a,v)}if(m)ORA.set(el,m)}
+function trTree(root){if(!root)return;if(root.nodeType===3)return trText(root);if(root.nodeType!==1||root.closest('.notr,.ud,textarea,script,style'))return;trAttrs(root);const w=document.createTreeWalker(root,5,{acceptNode:n=>n.nodeType===1&&(SKIP.test(n.nodeName)||n.classList.contains('notr')||n.classList.contains('ud'))?2:1});let n;while(n=w.nextNode())n.nodeType===3?trText(n):trAttrs(n)}
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')trText(m.target);else m.addedNodes.forEach(trTree)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+
+/* ---------- state ---------- */
+let who='',type='',area='',onlyFav=false,q='',favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('dawasak-favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('dawasak-favs',JSON.stringify([...favs]))}catch(e){}};
+let db=null,assets=null,owner=false,pkgs=null,pkErr=false,signedOut=false;
+const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Sri Lanka');
+const dirUrl=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q+', Sri Lanka');
+const PIN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+const ROUTE='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>';
+const mapBtns=q=>`<a class="dir" href="${dirUrl(q)}" target="_blank" rel="noopener">${ROUTE}යන පාර</a><a class="map" href="${mapUrl(q)}" target="_blank" rel="noopener">${PIN}සිතියම</a>`;
+const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='94'+d.slice(1);else if(d.length===9)d='94'+d;return d.length>=11?d:''};
+
+/* ---------- render ---------- */
+function chips(id,label,opts,cur,key){
+  $('#'+id).innerHTML=`<span class="lbl">${esc(label)}</span>`+opts.map(([v,l])=>`<button data-k="${key}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(l)}</button>`).join('');
+}
+function renderFilters(){
+  chips('fWho','සඳහා:',[['','සියල්ල'],['f','පවුලට'],['c','යුවළට'],['s','තනියම (එක් අයෙකු සඳහා)'],['fav','මම කැමතියි']],onlyFav?'fav':who,'who');
+  chips('fType','වර්ගය:',[['','සියල්ල'],...Object.entries(TYPES)],type,'type');
+  chips('fArea','ප්‍රදේශය:',[['','සියල්ල'],...Object.entries(AREAS)],area,'area');
+}
+function placeCard(p){
+  const nm=lang==='si'?p.si:p.en,nm2=lang==='si'?p.en:p.si,d=lang==='si'?p.dsi:p.den,t=lang==='si'?p.tsi:p.ten,fv=favs.has(p.id),A=ART[p.t];
+  return `<article class="card"><div class="art" style="--g:${A.g}"><svg class="pic" viewBox="0 0 320 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${A.s}</svg><span class="area">${esc(AREAS[p.a])}</span>${p.top?'<span class="topb">★ හොඳම තැනක්</span>':''}<button class="fav" data-fav="${p.id}" aria-pressed="${fv}" aria-label="මම කැමතියි">${fv?'♥':'♡'}</button>${icon(p.t)}</div>
+  <div class="body"><div class="hd"><div class="nm ud">${esc(nm)}</div><div class="nm2 ud">${esc(nm2)}</div></div>
+  <div class="tags"><span class="tag">${esc(TYPES[p.t])}</span>${p.w.includes('f')?'<span class="tag f">පවුලට</span>':''}${p.w.includes('c')?'<span class="tag c">යුවළට</span>':''}${p.w.includes('s')?'<span class="tag s">තනියම</span>':''}</div>
+  <p class="desc ud" style="margin:0">${esc(d)}</p><div class="tip ud">${esc(t)}</div>
+  <div class="acts">${mapBtns(p.q||p.en)}</div></div></article>`;
+}
+function renderPlaces(){
+  const qq=q.trim().toLowerCase().replace(/\u200D/g,''),hay=p=>[p.en,p.si,p.den,p.dsi,AREAS[p.a],TYPES[p.t],tr(AREAS[p.a]),tr(TYPES[p.t])].join(' ').toLowerCase().replace(/\u200D/g,'');
+  const ls=PLACES.filter(p=>(!who||p.w.includes(who))&&(!type||p.t===type)&&(!area||p.a===area)&&(!onlyFav||favs.has(p.id))&&(!qq||hay(p).includes(qq))).sort((a,b)=>(b.top||0)-(a.top||0));
+  $('#count').textContent=`${ls.length} ${tr('ස්ථාන')}`;
+  $('#places').innerHTML=ls.length?ls.map(placeCard).join(''):'<div class="empty">මේ filter වලට ගැළපෙන තැන් නැහැ.</div>';
+}
+function pkCard(k){
+  const u=k.photo?'photos/'+encodeURIComponent(k.photo):'',n=waNum(k.phone),per={p:'එක් අයෙකුට',c:'යුවළකට',f:'පවුලකට'}[k.per]||'';
+  const msg=`${k.name} - Day Out package (Dawasak Galle)`;
+  return `<article class="card pk">${u?`<img src="${u}" alt="${esc(k.name)}" loading="lazy" style="border-radius:0">`:`<div class="art" style="--g:${ART.beach.g}"><svg class="pic" viewBox="0 0 320 132" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${ART.beach.s}</svg></div>`}
+  <div class="body"><div class="nm ud">${esc(k.name)}</div>
+  <div class="tags"><span class="tag">${esc(AREAS[k.area]||'')}</span>${k.for==='b'||k.for==='f'?'<span class="tag f">පවුලට</span>':''}${k.for==='b'||k.for==='c'?'<span class="tag c">යුවළට</span>':''}${k.for==='b'||k.for==='s'?'<span class="tag s">තනියම</span>':''}</div>
+  ${k.price?`<div class="price">Rs. ${esc(Number(k.price).toLocaleString('en-US'))} <small>${esc(per)}</small></div>`:''}
+  ${k.inc?`<p class="desc ud" style="margin:0;white-space:pre-wrap">${esc(k.inc)}</p>`:''}
+  <div class="acts">${n?`<a class="wa" href="https://wa.me/${n}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${WAICON}<span>පැකේජය ගැන අහන්න</span></a>`:''}${mapBtns(k.name)}
+  ${owner?`<button data-pk="edit" data-id="${k.id}">සංස්කරණය</button><button data-pk="del" data-id="${k.id}">මකන්න</button>`:''}</div></div></article>`;
+}
+function renderPackages(){
+  $('#pkTools').innerHTML=owner?'<button class="add" data-pk="new">+ පැකේජයක්</button>':'';
+  if(signedOut){$('#packages').innerHTML='<div class="empty">පැකේජ load කරන්න බැරි වුණා. පසුව නැවත උත්සාහ කරන්න.</div>';return}
+  if(pkErr){$('#packages').innerHTML='<div class="empty">දත්ත load කිරීමේ දෝෂයක්.</div>';return}
+  if(!pkgs){$('#packages').innerHTML='<div class="empty">දත්ත load වෙමින්...</div>';return}
+  const ls=pkgs.filter(k=>(!who||who==='fav'||k.for==='b'||k.for===who)&&(!area||k.area===area));
+  $('#packages').innerHTML=ls.length?ls.map(pkCard).join(''):'<div class="empty">තවම පැකේජ නැහැ. ඉක්මනින් එනවා!</div>';
+}
+function renderFeatured(){
+  const p=PLACES.find(x=>x.id==='patna');if(!p){$('#featured').innerHTML='';return}
+  const nm=lang==='si'?p.si:p.en,nm2=lang==='si'?p.en:p.si,d=lang==='si'?p.dsi:p.den,t=lang==='si'?p.tsi:p.ten;
+  $('#featured').innerHTML=`<article class="feat"><div class="art" style="--g:linear-gradient(180deg,#bae6fd 0%,#86efac 45%,#15803d 100%)"><svg class="pic" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+   <g fill="#166534"><path d="M0 170 q60-70 120-40 t130-30 t150 20 V260 H0Z"/></g><g fill="#22c55e" opacity=".7"><path d="M0 200 q80-40 160-20 t140-10 t100 10 V260 H0Z"/></g>
+   <g stroke="#14532d" stroke-width="3" opacity=".5"><path d="M20 215h60M40 228h70M200 210h80M230 224h90M300 200h60"/></g>
+   <path d="M250 120 q-20 60 10 140" stroke="#e0f2fe" stroke-width="14" fill="none" stroke-linecap="round" opacity=".9"/>
+   <g transform="translate(110 190)"><rect x="0" y="8" width="120" height="34" rx="8" fill="#b45309"/><rect x="18" y="-14" width="64" height="26" rx="5" fill="none" stroke="#7c2d12" stroke-width="5"/><rect x="84" y="0" width="34" height="14" rx="4" fill="#fbbf24"/><circle cx="26" cy="44" r="13" fill="#1f2937"/><circle cx="96" cy="44" r="13" fill="#1f2937"/><circle cx="26" cy="44" r="5" fill="#9ca3af"/><circle cx="96" cy="44" r="5" fill="#9ca3af"/></g>
+   </svg><span class="topb">★ හොඳම තැනක්</span><span class="area">${esc(AREAS[p.a])}</span></div>
+   <div class="fb"><div class="eb">★ හොඳම තැන</div><h2 class="ud">${esc(nm)}</h2><div class="nm2 ud">${esc(nm2)}</div>
+   <div class="tags">${p.w.includes('f')?'<span class="tag f">පවුලට</span>':''}${p.w.includes('c')?'<span class="tag c">යුවළට</span>':''}${p.w.includes('s')?'<span class="tag s">තනියම</span>':''}</div>
+   <p class="desc ud" style="margin:0">${esc(d)}</p><div class="tip ud">${esc(t)}</div>
+   <div class="acts">${mapBtns(p.q||p.en)}</div></div></article>`;
+}
+function render(){renderFilters();renderFeatured();renderPlaces();renderPackages()}
+
+/* ---------- owner form ---------- */
+let onSave=null;
+function openPk(v,cb){
+  onSave=cb;
+  const sel=(id,o,cur)=>`<select id="${id}">${o.map(([k,l])=>`<option value="${k}"${k===cur?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
+  $('#box').innerHTML=`<h3>Day Out පැකේජය</h3><form id="frm" novalidate>
+   <label for="p_name">හෝටලයේ / ස්ථානයේ නම *</label><input id="p_name" value="${esc(v.name||'')}">
+   <label for="p_area">ප්‍රදේශය</label>${sel('p_area',Object.entries(AREAS),v.area||'galle')}
+   <label for="p_price">මිල (Rs.)</label><input id="p_price" type="number" inputmode="numeric" min="0" value="${esc(v.price||'')}">
+   <label for="p_per">මිල කාටද</label>${sel('p_per',[['p','එක් අයෙකුට'],['c','යුවළකට'],['f','පවුලකට']],v.per||'p')}
+   <label for="p_for">කාටද හොඳ</label>${sel('p_for',[['b','සියලු දෙනාටම'],['f','පවුලට'],['c','යුවළට'],['s','තනියම (එක් අයෙකු සඳහා)']],v.for||'b')}
+   <label for="p_inc">ඇතුළත් දේ (උදා: pool, දිවා ආහාරය, තේ)</label><textarea id="p_inc" rows="3">${esc(v.inc||'')}</textarea>
+   <label for="p_phone">WhatsApp / දුරකථන අංකය</label><input id="p_phone" type="tel" value="${esc(v.phone||'')}">
+   ${assets?`<label for="p_photo">ඡායාරූපය</label><input id="p_photo" type="file" accept="image/*">`:''}
+   <div class="err" id="ferr"></div><div class="btns"><button type="button" id="fcancel">අවලංගු</button><button class="add" type="submit" id="fsave">සුරකින්න</button></div></form>`;
+  $('#modal').classList.add('open');$('#p_name').focus();
+  $('#fcancel').onclick=closeModal;
+  $('#frm').onsubmit=async e=>{
+    e.preventDefault();
+    const out={name:$('#p_name').value.trim(),area:$('#p_area').value,price:$('#p_price').value.trim(),per:$('#p_per').value,for:$('#p_for').value,inc:$('#p_inc').value.trim(),phone:$('#p_phone').value.trim()};
+    if(!out.name){$('#ferr').textContent=tr('හෝටලයේ / ස්ථානයේ නම')+' '+tr('අවශ්‍යයි');return}
+    const f=$('#p_photo')?.files?.[0];
+    if(f&&assets){$('#fsave').disabled=true;$('#fsave').textContent=tr('Upload වෙමින්...');try{const r=await assets.upload(f);out.photoId=r.id}catch(err){$('#ferr').textContent=tr('Upload අසාර්ථකයි:')+' '+(err?.message||'');$('#fsave').disabled=false;$('#fsave').textContent=tr('සුරකින්න');return}}
+    const cb2=onSave;closeModal();cb2?.(out);
+  };
+}
+function confirmBox(msg,yes){
+  $('#box').innerHTML=`<h3 class="ud"></h3><div class="btns"><button id="cno">නැහැ</button><button class="add" id="cyes">ඔව්, මකන්න</button></div>`;
+  $('#box h3').textContent=msg;$('#modal').classList.add('open');$('#cno').focus();
+  $('#cno').onclick=closeModal;$('#cyes').onclick=()=>{closeModal();yes()};
+}
+function closeModal(){$('#modal').classList.remove('open');$('#box').innerHTML='';onSave=null}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('open'))closeModal()});
+const save=(id,v)=>api('save',{id,data:v}).then(loadPk).catch(()=>alertMsg());
+const alertMsg=()=>{$('#status').textContent=tr('සුරැකීම අසාර්ථකයි.')};
+
+/* ---------- events ---------- */
+document.querySelector('.filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-k]');if(!b)return;const v=b.dataset.v;
+  if(b.dataset.k==='who'){if(v==='fav'){onlyFav=!onlyFav;who=''}else{who=v;onlyFav=false}}
+  if(b.dataset.k==='type')type=v;
+  if(b.dataset.k==='area')area=v;
+  render();
+});
+$('#q').addEventListener('input',e=>{q=e.target.value;renderPlaces()});
+$('#places').addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);saveFavs();renderPlaces()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-pk]');if(!b||!owner)return;
+  const k=pkgs?.find(x=>x.id===b.dataset.id);
+  if(b.dataset.pk==='new')openPk({},v=>save(uid(),{...v,added:Date.now()}));
+  if(b.dataset.pk==='edit'&&k)openPk(k,v=>{const {id,...rest}=k;save(k.id,{...rest,...v})});
+  if(b.dataset.pk==='del'&&k)confirmBox(`"${k.name}" — ${tr('මකන්නද?')}`,()=>api('del',{id:k.id}).then(loadPk).catch(()=>alertMsg()));
+});
+function setLang(l){
+  lang=l;try{localStorage.setItem('sihiya-lang',l)}catch(e){}
+  document.documentElement.lang=l;$('#brand').textContent=BRAND[l];document.title=BRAND[l];
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===l)));
+  render();trTree(document.body);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* ---------- boot (GitHub Pages: packages.json) ---------- */
+async function loadPk(){
+  try{const r=await fetch('packages.json?v='+Date.now());if(!r.ok)throw 0;const j=await r.json();pkErr=false;
+    pkgs=(Array.isArray(j)?j:[]).map((k,n)=>({...k,id:k.id||('k'+n),photoId:''})).sort((a,b)=>(b.added||0)-(a.added||0))}catch(e){pkErr=true}
+  renderPackages();
+}
+async function init(){await loadPk()}
+const start=d=>{if(d){who=d.who||'';type=d.type||'';area=d.area||'';onlyFav=false;who='';type='';area='';q=d.q||'';const qi=document.getElementById('q');if(qi)qi.value=q}setLang(lang);init()};
+start({});
+}
+</script>
+</body>
+</html>
